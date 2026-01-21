@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: booking_postgres
+    environment:
+      POSTGRES_DB: booking_saas
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+    ports:
+      - "5432:5432"
+    volumes:
+      - booking_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U booking -d booking_saas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    container_name: booking_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - booking_redisdata:/data
+    command: ["redis-server", "--appendonly", "yes"]
+
+volumes:
+  booking_pgdata:
+  booking_redisdata:
