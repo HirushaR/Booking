@@ -12,8 +12,16 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('service_staff', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('tenant_id')->index();
+            $table->uuid('service_id')->index();
+            $table->uuid('staff_id')->index();
             $table->timestamps();
+    
+            $table->foreign('tenant_id')->references('id')->on('tenants')->cascadeOnDelete();
+            $table->foreign('service_id')->references('id')->on('services')->cascadeOnDelete();
+            $table->foreign('staff_id')->references('id')->on('staff')->cascadeOnDelete();
+    
+            $table->unique(['tenant_id', 'service_id', 'staff_id']);
         });
     }
 
